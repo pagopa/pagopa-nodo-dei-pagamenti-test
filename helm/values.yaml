@@ -204,3 +204,6 @@ deployments:
             value: "{{ .Values.database.port_spc }}"
           - name: HTTPS_PROXY
             value: https://10.79.20.33:80
+          - name: JAVA_OPTS_APPEND
+            value: >-
+             -XX:-UseBASE64Intrinsics
