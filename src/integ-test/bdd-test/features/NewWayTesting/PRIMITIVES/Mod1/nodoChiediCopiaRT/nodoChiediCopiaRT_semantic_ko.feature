@@ -3,7 +3,6 @@ Feature: Semantic checks for nodoChiediCopiaRT - KO 1425
     Background:
         Given systems up
 
-
     @ALL @PRIMITIVE @MOD1 @MOD1SEMCCRTKO @MOD1SEMCCRTKO_1
     Scenario Outline: Check semantic errors for nodoChiediCopiaRT primitive
         Given from body with datatable vertical nodoChiediCopiaRT initial XML nodoChiediCopiaRT
@@ -21,7 +20,7 @@ Feature: Semantic checks for nodoChiediCopiaRT - KO 1425
             | identificativoIntermediarioPA         | 12345678901             | PPT_INTERMEDIARIO_PA_SCONOSCIUTO  | CCRTSEM1    |
             | identificativoIntermediarioPA         | INT_NOT_ENABLED         | PPT_INTERMEDIARIO_PA_DISABILITATO | CCRTSEM2    |
             | identificativoStazioneIntermediarioPA | unknownStation          | PPT_STAZIONE_INT_PA_SCONOSCIUTA   | CCRTSEM3    |
-            | identificativoStazioneIntermediarioPA | #id_station_disabled#   | PPT_STAZIONE_INT_PA_DISABILITATA  | CCRTSEM4    |
+            | identificativoStazioneIntermediarioPA | 1000recordElenco        | PPT_STAZIONE_INT_PA_DISABILITATA  | CCRTSEM4    |
             | password                              | wrongPassword           | PPT_AUTENTICAZIONE                | CCRTSEM5    |
             | identificativoDominio                 | 12345678922             | PPT_DOMINIO_SCONOSCIUTO           | CCRTSEM6    |
             | identificativoDominio                 | NOT_ENABLED             | PPT_DOMINIO_DISABILITATO          | CCRTSEM7    |

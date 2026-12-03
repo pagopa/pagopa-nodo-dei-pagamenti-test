@@ -23,7 +23,7 @@ Feature: T072_CarrelloRPT_autSogg=CNS 596
             | dataOraMessaggioRichiesta         | #timedate#                  |
             | dataEsecuzionePagamento           | #date#                      |
             | importoTotaleDaVersare            | 10.00                       |
-            | identificativoUnivocoVersamento   | avanzaErrResponse$1iuv      |
+            | identificativoUnivocoVersamento   | ar$1iuv                     |
             | codiceContestoPagamento           | CCD02                       |
             | tipoVersamento                    | BBT                         |
             | ibanAddebito                      | IT45R0760103200000000001016 |
@@ -43,7 +43,7 @@ Feature: T072_CarrelloRPT_autSogg=CNS 596
             | codiceContestoPagamento1              | CCD01                       |
             | rpt1                                  | $rpt1Attachment             |
             | identificativoDominio2                | #creditor_institution_code# |
-            | identificativoUnivocoVersamento2      | avanzaErrResponse$1iuv      |
+            | identificativoUnivocoVersamento2      | ar$1iuv      |
             | codiceContestoPagamento2              | CCD02                       |
             | rpt2                                  | $rpt2Attachment             |
         When EC sends SOAP nodoInviaCarrelloRPT to nodo-dei-pagamenti

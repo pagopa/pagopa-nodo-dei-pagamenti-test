@@ -453,7 +453,7 @@ Feature: process tests for nodoInviaCarrelloRPT[CRPTSEM] 326
     Scenario: process tests for nodoInviaCarrelloRPT - CRPTSEM5
         Given RPT generation RPT_generation_complete with datatable vertical
             | identificativoDominio             | #creditor_institution_code_old# |
-            | identificativoStazioneRichiedente | #id_station_old#                |
+            | identificativoStazioneRichiedente | 66666666666_01                  |
             | dataOraMessaggioRichiesta         | #timedate#                      |
             | dataEsecuzionePagamento           | #date#                          |
             | importoTotaleDaVersare            | 10.00                           |
@@ -465,8 +465,8 @@ Feature: process tests for nodoInviaCarrelloRPT[CRPTSEM] 326
             | ibanAppoggio                      | IT96R0123454321000000012345     |
             | importoSingoloVersamento          | 10.00                           |
         And from body with datatable vertical nodoInviaCarrelloRPT_tipofirma initial XML nodoInviaCarrelloRPT
-            | identificativoIntermediarioPA         | #intermediario_stz_disabled#    |
-            | identificativoStazioneIntermediarioPA | #id_station_disabled#           |
+            | identificativoIntermediarioPA         | 11111111111                     |
+            | identificativoStazioneIntermediarioPA | 1000recordElenco                  |
             | identificativoCarrello                | $iuv                            |
             | password                              | #password#                      |
             | identificativoPSP                     | #psp#                           |

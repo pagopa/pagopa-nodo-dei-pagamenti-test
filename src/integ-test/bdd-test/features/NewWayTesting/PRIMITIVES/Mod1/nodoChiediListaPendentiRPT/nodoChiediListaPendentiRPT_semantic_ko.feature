@@ -6,8 +6,8 @@ Feature: Semantic checks for nodoChiediListaPendentiRPT - KO 1427
     @ALL @PRIMITIVE @MOD1 @MOD1SEMNCLPRKO @MOD1SEMNCLPRKO_1
     Scenario Outline: Check semantic errors for nodoChiediListaPendentiRPT primitive
         Given from body with datatable vertical nodoChiediListaPendentiRPT initial XML nodoChiediListaPendentiRPT
-            | identificativoIntermediarioPA         | 44444444444    |
-            | identificativoStazioneIntermediarioPA | 44444444444_01 |
+            | identificativoIntermediarioPA         | 11111111111    |
+            | identificativoStazioneIntermediarioPA | 1000recordElenco |
             | password                              | #password#     |
             | identificativoDominio                 | 44444444444    |
             | dimensioneLista                       | 10             |

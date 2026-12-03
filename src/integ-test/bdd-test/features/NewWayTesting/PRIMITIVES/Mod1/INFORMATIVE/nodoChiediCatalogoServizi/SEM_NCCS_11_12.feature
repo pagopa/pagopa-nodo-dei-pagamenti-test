@@ -16,8 +16,8 @@ Feature: Semantic checks KO for nodoChiediCatalogoServizi 225
             | obj_id       | NotNone         |
             | versione     | 1               |
             | categoria_id | 1               |
-            | ID_SERVIZIO  | NotNone,NotNone |
-        And checks all values by $dict_fields_values_expected of the record for each columns $list_columns of the table CDS_SERVIZIO retrived by the query on db nodo_cfg with where datatable horizontal
+            | ID_SERVIZIO  | NotNone,NotNone,NotNone |
+        And checks all values by $dict_fields_values_expected of the record for each columns $list_columns of the table CDS_SERVIZIO retrived by the query on db nodo4_cfg with where datatable horizontal
             | where_keys | where_values |
             | VERSIONE   | 1            |
 
