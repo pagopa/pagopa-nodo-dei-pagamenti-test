@@ -188,21 +188,20 @@ Feature:  semantic checks for demandPaymentNoticeReq 925
         Then check outcome is KO of demandPaymentNotice response
         And check faultCode is PPT_STAZIONE_INT_PA_SCONOSCIUTA of demandPaymentNotice response
 
-
     @ALL @PRIMITIVE @NM4 @NM4SEMDPNRKO @NM4SEMDPNRKO_16
     # idStation value check: idStation not enabled [SEM_DPNR_17] - l'idStation ricavata è disabilitata
     Scenario: Check PPT_STAZIONE_INT_PA_DISABILITATA error on idStation not enabled
         Given from body with datatable horizontal demandPaymentNotice initial XML demandPaymentNotice
             | idPSP | idBrokerPSP     | idChannel                    | password   | idSoggettoServizio |
-            | #psp# | #id_broker_psp# | #canale_ATTIVATO_PRESSO_PSP# | #password# | 00005              |
+            | #psp# | #id_broker_psp# | #canale_ATTIVATO_PRESSO_PSP# | #password# | 00041              |
         And update for table STAZIONI with parameter ENABLED = 'N' on db nodo_cfg with where datatable horizontal
             | where_keys  | where_values   |
-            | ID_STAZIONE | 77777777777_01 |
+            | ID_STAZIONE | 66666666666_01 |
         And refresh job ALL triggered after 10 seconds
         When PSP sends SOAP demandPaymentNotice to nodo-dei-pagamenti
         And update for table STAZIONI with parameter ENABLED = 'Y' on db nodo_cfg with where datatable horizontal
             | where_keys  | where_values   |
-            | ID_STAZIONE | 77777777777_01 |
+            | ID_STAZIONE | 66666666666_01 |
         And refresh job ALL triggered after 10 seconds
         Then check outcome is KO of demandPaymentNotice response
         And check faultCode is PPT_STAZIONE_INT_PA_DISABILITATA of demandPaymentNotice response
