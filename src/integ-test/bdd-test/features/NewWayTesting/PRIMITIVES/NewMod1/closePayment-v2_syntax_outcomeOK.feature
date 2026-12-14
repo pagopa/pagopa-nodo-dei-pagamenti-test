@@ -514,9 +514,9 @@ Feature: syntax checks for closePaymentV2 outcome OK 965
             | authorizationCode     | 123456                               |
             | paymentGateway        | 00                                   |
         When WISP sends rest POST v2/closepayment_json to nodo-dei-pagamenti
-        Then verify the HTTP status code of v2/closepayment response is 400
+        Then verify the HTTP status code of v2/closepayment response is 404
         And check outcome is KO of v2/closepayment response
-        And check description is Invalid additionalPaymentInformations of v2/closepayment response
+        And check description is The indicated payment does not exist of v2/closepayment response
 
     @ALL @PRIMITIVE @NMU @NMU_CLOSE_SYN_BPAY_OK @NMU_CLOSE_SYN_BPAY_OK_10
     Scenario: check closePaymentV2 PAG-2555 KO totalAmount Empty
@@ -542,9 +542,9 @@ Feature: syntax checks for closePaymentV2 outcome OK 965
             | authorizationCode     | 123456                               |
             | paymentGateway        | 00                                   |
         When WISP sends rest POST v2/closepayment_json to nodo-dei-pagamenti
-        Then verify the HTTP status code of v2/closepayment response is 400
+        Then verify the HTTP status code of v2/closepayment response is 404
         And check outcome is KO of v2/closepayment response
-        And check description is Invalid additionalPaymentInformations of v2/closepayment response
+        And check description is The indicated payment does not exist of v2/closepayment response
 
 
     @ALL @PRIMITIVE @NMU @NMU_CLOSE_SYN_BPAY_OK @NMU_CLOSE_SYN_BPAY_OK_11
@@ -570,9 +570,9 @@ Feature: syntax checks for closePaymentV2 outcome OK 965
             | authorizationCode     | 123456                               |
             | paymentGateway        | 00                                   |
         When WISP sends rest POST v2/closepayment_json to nodo-dei-pagamenti
-        Then verify the HTTP status code of v2/closepayment response is 400
+        Then verify the HTTP status code of v2/closepayment response is 404
         And check outcome is KO of v2/closepayment response
-        And check description is Invalid additionalPaymentInformations of v2/closepayment response
+        And check description is The indicated payment does not exist of v2/closepayment response
 
 
 
@@ -607,7 +607,11 @@ Feature: syntax checks for closePaymentV2 outcome OK 965
 
     @ALL @PRIMITIVE @NMU @NMU_CLOSE_SYN_BPAY_OK @NMU_CLOSE_SYN_BPAY_OK_13
     Scenario: check closePaymentV2 PAG-2555 KO timestampOperation None
-        Given from body with datatable vertical closePaymentV2Body_CP_without_timestampOperation initial json v2/closepayment
+        Given update for table CANALI_NODO with parameter FLAG_TRAVASO = 'Y' on db nodo_cfg with where datatable horizontal
+            | where_keys | where_values |
+            | OBJ_ID     | 16649        |
+        And waiting after triggered refresh job ALL
+        And from body with datatable vertical closePaymentV2Body_CP_without_timestampOperation initial json v2/closepayment
             | token1                | a3738f8bff1f4a32998fc197bd0a6b05     |
             | outcome               | OK                                   |
             | idPSP                 | #psp#                                |
