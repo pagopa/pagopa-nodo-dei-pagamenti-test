@@ -3,90 +3,90 @@ Feature: TEST DI CONCORRENZA (CHIAMATE IN PARALLELO)
     Background:
         Given systems up
 
-
-    @ALL @FLOW  @INSERT @INSERT_6
-    Scenario: nodoInviaRPT - modello 3 con 2 chiamate nodoInviaRPT che partano in parallelo con lo stesso token (CCP) in request
-        Given from body with datatable horizontal activatePaymentNoticeBody_noOptional initial XML activatePaymentNotice
-            | idPSP | idBrokerPSP | idChannel                    | password   | fiscalCode                      | noticeNumber | amount |
-            | #psp# | #psp#       | #canale_ATTIVATO_PRESSO_PSP# | #password# | #creditor_institution_code_old# | 312#iuv#     | 10.00  |
-        And from body with datatable horizontal paaAttivaRPT_noOptional initial XML paaAttivaRPT
-            | esito | importoSingoloVersamento |
-            | OK    | 10.00                    |
-        And EC replies to nodo-dei-pagamenti with the paaAttivaRPT
-        When psp sends SOAP activatePaymentNotice to nodo-dei-pagamenti
-        Then check outcome is OK of activatePaymentNotice response
-        And RPT1 generation RPT_generation_tipoVersamento with datatable vertical
-            | identificativoDominio             | #creditor_institution_code_old#             |
-            | identificativoStazioneRichiedente | #id_station_old#                            |
-            | dataOraMessaggioRichiesta         | #timedate#                                  |
-            | dataEsecuzionePagamento           | #date#                                      |
-            | importoTotaleDaVersare            | 10.00                                       |
-            | tipoVersamento                    | PO                                          |
-            | identificativoUnivocoVersamento   | $iuv                                        |
-            | codiceContestoPagamento           | $activatePaymentNoticeResponse.paymentToken |
-            | importoSingoloVersamento          | 10.00                                       |
-        And from body with datatable vertical nodoInviaRPTBody_noOptional initial XML nodoInviaRPT
-            | identificativoIntermediarioPA         | #id_broker_old#                             |
-            | identificativoStazioneIntermediarioPA | #id_station_old#                            |
-            | identificativoDominio                 | #creditor_institution_code_old#             |
-            | identificativoUnivocoVersamento       | $iuv                                        |
-            | codiceContestoPagamento               | $activatePaymentNoticeResponse.paymentToken |
-            | password                              | #password#                                  |
-            | identificativoPSP                     | #psp#                                       |
-            | identificativoIntermediarioPSP        | #id_broker_psp#                             |
-            | identificativoCanale                  | #canale_ATTIVATO_PRESSO_PSP#                |
-            | rpt                                   | $rpt1Attachment                             |
-        And saving nodoInviaRPT request in nodoInviaRPT1
-        And RPT2 generation RPT_generation_tipoVersamento with datatable vertical
-            | identificativoDominio             | #creditor_institution_code_old#             |
-            | identificativoStazioneRichiedente | #id_station_old#                            |
-            | dataOraMessaggioRichiesta         | #timedate#                                  |
-            | dataEsecuzionePagamento           | #date#                                      |
-            | importoTotaleDaVersare            | 10.00                                       |
-            | tipoVersamento                    | PO                                          |
-            | identificativoUnivocoVersamento   | $iuv                                        |
-            | codiceContestoPagamento           | $activatePaymentNoticeResponse.paymentToken |
-            | importoSingoloVersamento          | 10.00                                       |
-        And from body with datatable vertical nodoInviaRPTBody_noOptional initial XML nodoInviaRPT
-            | identificativoIntermediarioPA         | #id_broker_old#                             |
-            | identificativoStazioneIntermediarioPA | #id_station_old#                            |
-            | identificativoDominio                 | #creditor_institution_code_old#             |
-            | identificativoUnivocoVersamento       | $iuv                                        |
-            | codiceContestoPagamento               | $activatePaymentNoticeResponse.paymentToken |
-            | password                              | #password#                                  |
-            | identificativoPSP                     | #psp#                                       |
-            | identificativoIntermediarioPSP        | #id_broker_psp#                             |
-            | identificativoCanale                  | #canale_ATTIVATO_PRESSO_PSP#                |
-            | rpt                                   | $rpt2Attachment                             |
-        And saving nodoInviaRPT request in nodoInviaRPT2
-        When calling primitive nodoInviaRPT_nodoInviaRPT1 POST and nodoInviaRPT_nodoInviaRPT2 POST in parallel
-        Then check primitive response nodoInviaRPT2Response and primitive response nodoInviaRPT1Response
-        # STATI_RPT_SNAPSHOT
-        And verify 1 record for the table STATI_RPT_SNAPSHOT retrived by the query on db nodo_online with where datatable horizontal
-            | where_keys | where_values                                |
-            | IUV        | $iuv                                        |
-            | CCP        | $activatePaymentNoticeResponse.paymentToken |
-            | ORDER BY   | INSERTED_TIMESTAMP ASC                      |
-        # STATI_RPT_SNAPSHOT_GI
-        And verify 1 record for the table STATI_RPT_SNAPSHOT_GI retrived by the query on db nodo_online with where datatable horizontal
-            | where_keys | where_values                                |
-            | IUV        | $iuv                                        |
-            | CCP        | $activatePaymentNoticeResponse.paymentToken |
-            | ORDER BY   | INSERTED_TIMESTAMP ASC                      |
-        # RPT
-        And verify 1 record for the table RPT retrived by the query on db nodo_online with where datatable horizontal
-            | where_keys    | where_values                                |
-            | IDENT_DOMINIO | #creditor_institution_code_old#             |
-            | IUV           | $iuv                                        |
-            | CCP           | $activatePaymentNoticeResponse.paymentToken |
-            | ORDER BY      | INSERTED_TIMESTAMP ASC                      |
-        # RPT_GI
-        And verify 1 record for the table RPT_GI retrived by the query on db nodo_online with where datatable horizontal
-            | where_keys    | where_values                                |
-            | IDENT_DOMINIO | #creditor_institution_code_old#             |
-            | IUV           | $iuv                                        |
-            | CCP           | $activatePaymentNoticeResponse.paymentToken |
-            | ORDER BY      | INSERTED_TIMESTAMP ASC                      |
+#IMPLEMENTAZINE step.py MANCANTE
+#    @ALL @FLOW  @INSERT @INSERT_6
+#    Scenario: nodoInviaRPT - modello 3 con 2 chiamate nodoInviaRPT che partano in parallelo con lo stesso token (CCP) in request
+#        Given from body with datatable horizontal activatePaymentNoticeBody_noOptional initial XML activatePaymentNotice
+#            | idPSP | idBrokerPSP | idChannel                    | password   | fiscalCode                      | noticeNumber | amount |
+#            | #psp# | #psp#       | #canale_ATTIVATO_PRESSO_PSP# | #password# | #creditor_institution_code_old# | 312#iuv#     | 10.00  |
+#        And from body with datatable horizontal paaAttivaRPT_noOptional initial XML paaAttivaRPT
+#            | esito | importoSingoloVersamento |
+#            | OK    | 10.00                    |
+#        And EC replies to nodo-dei-pagamenti with the paaAttivaRPT
+#        When psp sends SOAP activatePaymentNotice to nodo-dei-pagamenti
+#        Then check outcome is OK of activatePaymentNotice response
+#        And RPT1 generation RPT_generation_tipoVersamento with datatable vertical
+#            | identificativoDominio             | #creditor_institution_code_old#             |
+#            | identificativoStazioneRichiedente | #id_station_old#                            |
+#            | dataOraMessaggioRichiesta         | #timedate#                                  |
+#            | dataEsecuzionePagamento           | #date#                                      |
+#            | importoTotaleDaVersare            | 10.00                                       |
+#            | tipoVersamento                    | PO                                          |
+#            | identificativoUnivocoVersamento   | $iuv                                        |
+#            | codiceContestoPagamento           | $activatePaymentNoticeResponse.paymentToken |
+#            | importoSingoloVersamento          | 10.00                                       |
+#        And from body with datatable vertical nodoInviaRPTBody_noOptional initial XML nodoInviaRPT
+#            | identificativoIntermediarioPA         | #id_broker_old#                             |
+#            | identificativoStazioneIntermediarioPA | #id_station_old#                            |
+#            | identificativoDominio                 | #creditor_institution_code_old#             |
+#            | identificativoUnivocoVersamento       | $iuv                                        |
+#            | codiceContestoPagamento               | $activatePaymentNoticeResponse.paymentToken |
+#            | password                              | #password#                                  |
+#            | identificativoPSP                     | #psp#                                       |
+#            | identificativoIntermediarioPSP        | #id_broker_psp#                             |
+#            | identificativoCanale                  | #canale_ATTIVATO_PRESSO_PSP#                |
+#            | rpt                                   | $rpt1Attachment                             |
+#        And saving nodoInviaRPT request in nodoInviaRPT1
+#        And RPT2 generation RPT_generation_tipoVersamento with datatable vertical
+#            | identificativoDominio             | #creditor_institution_code_old#             |
+#            | identificativoStazioneRichiedente | #id_station_old#                            |
+#            | dataOraMessaggioRichiesta         | #timedate#                                  |
+#            | dataEsecuzionePagamento           | #date#                                      |
+#            | importoTotaleDaVersare            | 10.00                                       |
+#            | tipoVersamento                    | PO                                          |
+#            | identificativoUnivocoVersamento   | $iuv                                        |
+#            | codiceContestoPagamento           | $activatePaymentNoticeResponse.paymentToken |
+#            | importoSingoloVersamento          | 10.00                                       |
+#        And from body with datatable vertical nodoInviaRPTBody_noOptional initial XML nodoInviaRPT
+#            | identificativoIntermediarioPA         | #id_broker_old#                             |
+#            | identificativoStazioneIntermediarioPA | #id_station_old#                            |
+#            | identificativoDominio                 | #creditor_institution_code_old#             |
+#            | identificativoUnivocoVersamento       | $iuv                                        |
+#            | codiceContestoPagamento               | $activatePaymentNoticeResponse.paymentToken |
+#            | password                              | #password#                                  |
+#            | identificativoPSP                     | #psp#                                       |
+#            | identificativoIntermediarioPSP        | #id_broker_psp#                             |
+#            | identificativoCanale                  | #canale_ATTIVATO_PRESSO_PSP#                |
+#            | rpt                                   | $rpt2Attachment                             |
+#        And saving nodoInviaRPT request in nodoInviaRPT2
+#        When calling primitive nodoInviaRPT_nodoInviaRPT1 POST and nodoInviaRPT_nodoInviaRPT2 POST in parallel
+#        Then check primitive response nodoInviaRPT2Response and primitive response nodoInviaRPT1Response
+#        # STATI_RPT_SNAPSHOT
+#        And verify 1 record for the table STATI_RPT_SNAPSHOT retrived by the query on db nodo_online with where datatable horizontal
+#            | where_keys | where_values                                |
+#            | IUV        | $iuv                                        |
+#            | CCP        | $activatePaymentNoticeResponse.paymentToken |
+#            | ORDER BY   | INSERTED_TIMESTAMP ASC                      |
+#        # STATI_RPT_SNAPSHOT_GI
+#        And verify 1 record for the table STATI_RPT_SNAPSHOT_GI retrived by the query on db nodo_online with where datatable horizontal
+#            | where_keys | where_values                                |
+#            | IUV        | $iuv                                        |
+#            | CCP        | $activatePaymentNoticeResponse.paymentToken |
+#            | ORDER BY   | INSERTED_TIMESTAMP ASC                      |
+#        # RPT
+#        And verify 1 record for the table RPT retrived by the query on db nodo_online with where datatable horizontal
+#            | where_keys    | where_values                                |
+#            | IDENT_DOMINIO | #creditor_institution_code_old#             |
+#            | IUV           | $iuv                                        |
+#            | CCP           | $activatePaymentNoticeResponse.paymentToken |
+#            | ORDER BY      | INSERTED_TIMESTAMP ASC                      |
+#        # RPT_GI
+#        And verify 1 record for the table RPT_GI retrived by the query on db nodo_online with where datatable horizontal
+#            | where_keys    | where_values                                |
+#            | IDENT_DOMINIO | #creditor_institution_code_old#             |
+#            | IUV           | $iuv                                        |
+#            | CCP           | $activatePaymentNoticeResponse.paymentToken |
+#            | ORDER BY      | INSERTED_TIMESTAMP ASC                      |
 
 
 
@@ -12043,343 +12043,343 @@ Feature: TEST DI CONCORRENZA (CHIAMATE IN PARALLELO)
         And waiting after triggered refresh job ALL
 
 
-
-    @ALL @FLOW @FLOW_FULL @NM3 @NM3PAOLD @NM3PAOLDPAGOK @NM3PAOLDPAGOK_FULL_16 @after
-    Scenario: NM3 flow OK, FLOW con PA Old, PSP POSTE vp2 activate e PSP POSTE vp1 spo: verificaBollettino -> paVerify activateV2 Poste -> paaAttivaRPT REQ  nodoInviaRPT  paaAttivaRPT RESP OK  spo+ Poste -> paaInviaRT+ BIZ+ (NM3-100)
-        Given update for table STAZIONI with parameter INVIO_RT_ISTANTANEO = 'Y' on db nodo_cfg with where datatable horizontal
-            | where_keys | where_values |
-            | OBJ_ID     | 16635        |
-        And update for table CONFIGURATION_KEYS with parameter CONFIG_VALUE = '$postepay_toggle_enabled' on db nodo_cfg with where datatable horizontal
-            | where_keys | where_values       |
-            | CONFIG_KEY | postepay_in_poste  |
-        And update for table CONFIGURATION_KEYS with parameter CONFIG_VALUE = 'POSTE3,POSTE1' on db nodo_cfg with where datatable horizontal
-            | where_keys | where_values       |
-            | CONFIG_KEY | lista_canali_poste |
-        And update for table CANALI_NODO with parameter VERSIONE_PRIMITIVE = '2' on db nodo_cfg with where datatable horizontal
-            | where_keys | where_values |
-            | OBJ_ID     | 14748        |
-        And waiting after triggered refresh job ALL
-        Given from body with datatable horizontal verificaBollettino initial XML verificaBollettino
-            | idPSP      | idBrokerPSP      | idChannel      | password   | ccPost    | noticeNumber |
-            | #pspPoste# | #brokerPspPoste# | #channelPoste# | #password# | #ccPoste# | 312#iuv#     |
-        And from body with datatable vertical paaVerificaRPT_noOptional initial XML paaVerificaRPT
-            | esito                    | OK                          |
-            | importoSingoloVersamento | 10.00                       |
-            | ibanAccredito            | IT45R0760103200000000001016 |
-            | causaleVersamento        | pagamentoTest               |
-        And EC replies to nodo-dei-pagamenti with the paaVerificaRPT
-        When psp sends SOAP verificaBollettino to nodo-dei-pagamenti
-        Then check outcome is OK of verificaBollettino response
-        Given from body with datatable horizontal activatePaymentNoticeV2Body_full initial XML activatePaymentNoticeV2
-            | idPSP      | idBrokerPSP      | idChannel      | password   | fiscalCode                  | noticeNumber | amount |
-            | #pspPoste# | #brokerPspPoste# | #channelPoste# | #password# | #creditor_institution_code# | 312$iuv      | 10.00  |
-        And from body with datatable horizontal paaAttivaRPT_delay_noOptional initial XML paaAttivaRPT
-            | delay | esito | importoSingoloVersamento |
-            | 2550  | OK    | 10.00                    |
-        And EC replies to nodo-dei-pagamenti with the paaAttivaRPT
-        Given RPT generation RPT_generation with datatable vertical
-            | identificativoDominio             | #creditor_institution_code_old# |
-            | identificativoStazioneRichiedente | #id_station_old#                |
-            | dataOraMessaggioRichiesta         | #timedate#                      |
-            | dataEsecuzionePagamento           | #date#                          |
-            | importoTotaleDaVersare            | $activatePaymentNoticeV2.amount |
-            | identificativoUnivocoVersamento   | 12$iuv                          |
-            | codiceContestoPagamento           | paymentToken                    |
-            | importoSingoloVersamento          | $activatePaymentNoticeV2.amount |
-        And from body with datatable vertical nodoInviaRPTBody_full initial XML nodoInviaRPT
-            | identificativoIntermediarioPA         | #id_broker_old#                 |
-            | identificativoStazioneIntermediarioPA | #id_station_old#                |
-            | identificativoDominio                 | #creditor_institution_code_old# |
-            | identificativoUnivocoVersamento       | 12$iuv                          |
-            | codiceContestoPagamento               | paymentToken                    |
-            | password                              | #password#                      |
-            | identificativoPSP                     | #pspFittizio#                   |
-            | identificativoIntermediarioPSP        | #brokerFittizio#                |
-            | identificativoCanale                  | #canaleFittizio#                |
-            | rpt                                   | rptAttachment                   |
-        Then saving activatePaymentNoticeV2 request in activatePaymentNoticeV2
-        And saving nodoInviaRPT request in nodoInviaRPT
-        When calling primitive evolution activatePaymentNoticeV2 and nodoInviaRPT_$rpt with POST and POST in parallel with 2000 ms delay
-        Then check outcome is OK of activatePaymentNoticeV2 response
-        And check esito is OK of nodoInviaRPT response
-        Given generic update through the query param_update_generic_where_condition of the table CANALI_NODO the parameter VERSIONE_PRIMITIVE = '2', with where condition OBJ_ID = '14748' under macro update_query on db nodo_cfg
-        And waiting after triggered refresh job ALL
-        And from body with datatable horizontal sendPaymentOutcomeBody_full initial XML sendPaymentOutcome
-            | idPSP      | idBrokerPSP      | idChannel      | password   | paymentToken                                  | outcome |
-            | #pspPoste# | #brokerPspPoste# | #channelPoste# | #password# | $activatePaymentNoticeV2Response.paymentToken | OK      |
-        When PSP sends SOAP sendPaymentOutcome to nodo-dei-pagamenti
-        Then check outcome is OK of sendPaymentOutcome response
-        And wait 1 seconds for expiration
-        # RPT_ACTIVATIONS
-        Given verify 0 record for the table RPT_ACTIVATIONS retrived by the query on db nodo_online with where datatable horizontal
-            | where_keys    | where_values                                  |
-            | PAYMENT_TOKEN | $activatePaymentNoticeV2Response.paymentToken |
-            | ORDER BY      | INSERTED_TIMESTAMP ASC                        |
-        # POSITION_PAYMENT
-        And generate list columns list_columns and dict fields values expected dict_fields_values_expected for query checks all values with datatable horizontal
-            | column                     | value                                         |
-            | ID                         | NotNone                                       |
-            | PA_FISCAL_CODE             | $activatePaymentNoticeV2.fiscalCode           |
-            | CREDITOR_REFERENCE_ID      | 12$iuv                                        |
-            | PAYMENT_TOKEN              | $activatePaymentNoticeV2Response.paymentToken |
-            | BROKER_PA_ID               | $activatePaymentNoticeV2.fiscalCode           |
-            | STATION_ID                 | #id_station_old#                              |
-            | STATION_VERSION            | 1                                             |
-            | PSP_ID                     | #pspPoste#                                    |
-            | BROKER_PSP_ID              | #brokerPspPoste#                              |
-            | CHANNEL_ID                 | #channelPoste#                                |
-            | IDEMPOTENCY_KEY            | NotNone                                       |
-            | AMOUNT                     | $activatePaymentNoticeV2.amount               |
-            | FEE                        | 2.00                                          |
-            | OUTCOME                    | NotNone                                       |
-            | PAYMENT_METHOD             | creditCard                                    |
-            | PAYMENT_CHANNEL            | app                                           |
-            | TRANSFER_DATE              | 2021-12-11                                    |
-            | PAYER_ID                   | NotNone                                       |
-            | APPLICATION_DATE           | NotNone                                       |
-            | INSERTED_TIMESTAMP         | NotNone                                       |
-            | UPDATED_TIMESTAMP          | NotNone                                       |
-            | FK_PAYMENT_PLAN            | NotNone                                       |
-            | RPT_ID                     | NotNone                                       |
-            | PAYMENT_TYPE               | MOD3                                          |
-            | CARRELLO_ID                | None                                          |
-            | ORIGINAL_PAYMENT_TOKEN     | None                                          |
-            | FLAG_IO                    | N                                             |
-            | RICEVUTA_PM                | None                                          |
-            | FLAG_ACTIVATE_RESP_MISSING | None                                          |
-            | FLAG_PAYPAL                | None                                          |
-            | INSERTED_BY                | activatePaymentNoticeV2                       |
-            | UPDATED_BY                 | sendPaymentOutcome                            |
-            | TRANSACTION_ID             | None                                          |
-            | CLOSE_VERSION              | None                                          |
-            | FEE_PA                     | None                                          |
-            | BUNDLE_ID                  | None                                          |
-            | BUNDLE_PA_ID               | None                                          |
-            | PM_INFO                    | None                                          |
-            | MBD                        | N                                             |
-            | FEE_SPO                    | 2                                             |
-            | PAYMENT_NOTE               | responseFull                                  |
-            | FLAG_STANDIN               | N                                             |
-        And checks all values by $dict_fields_values_expected of the record for each columns $list_columns of the table POSITION_PAYMENT retrived by the query on db nodo_online with where datatable horizontal
-            | where_keys     | where_values                          |
-            | NOTICE_ID      | $activatePaymentNoticeV2.noticeNumber |
-            | PA_FISCAL_CODE | $activatePaymentNoticeV2.fiscalCode   |
-        # POSITION_PAYMENT_STATUS
-        And generate list columns list_columns and dict fields values expected dict_fields_values_expected for query checks all values with datatable horizontal
-            | column                | value                                                                            |
-            | ID                    | NotNone                                                                          |
-            | PA_FISCAL_CODE        | $activatePaymentNoticeV2.fiscalCode                                              |
-            | NOTICE_ID             | $activatePaymentNoticeV2.noticeNumber                                            |
-            | STATUS                | PAYING_RPT,PAID,NOTICE_GENERATED,NOTICE_STORED                                   |
-            | INSERTED_TIMESTAMP    | NotNone                                                                          |
-            | CREDITOR_REFERENCE_ID | 12$iuv                                                                           |
-            | PAYMENT_TOKEN         | $activatePaymentNoticeV2Response.paymentToken                                    |
-            | INSERTED_BY           | activatePaymentNoticeV2,sendPaymentOutcome,sendPaymentOutcome,sendPaymentOutcome |
-        And checks all values by $dict_fields_values_expected of the record for each columns $list_columns of the table POSITION_PAYMENT_STATUS retrived by the query on db nodo_online with where datatable horizontal
-            | where_keys     | where_values                          |
-            | NOTICE_ID      | $activatePaymentNoticeV2.noticeNumber |
-            | PA_FISCAL_CODE | $activatePaymentNoticeV2.fiscalCode   |
-            | ORDER BY       | INSERTED_TIMESTAMP,ID ASC             |
-        And verify 4 record for the table POSITION_PAYMENT_STATUS retrived by the query on db nodo_online with where datatable horizontal
-            | where_keys     | where_values                          |
-            | NOTICE_ID      | $activatePaymentNoticeV2.noticeNumber |
-            | PA_FISCAL_CODE | $activatePaymentNoticeV2.fiscalCode   |
-        # POSITION_PAYMENT_STATUS_SNAPSHOT
-        And generate list columns list_columns and dict fields values expected dict_fields_values_expected for query checks all values with datatable horizontal
-            | column                | value                                         |
-            | ID                    | NotNone                                       |
-            | PA_FISCAL_CODE        | $activatePaymentNoticeV2.fiscalCode           |
-            | NOTICE_ID             | $activatePaymentNoticeV2.noticeNumber         |
-            | CREDITOR_REFERENCE_ID | 12$iuv                                        |
-            | PAYMENT_TOKEN         | $activatePaymentNoticeV2Response.paymentToken |
-            | STATUS                | NOTICE_STORED                                 |
-            | INSERTED_TIMESTAMP    | NotNone                                       |
-            | UPDATED_TIMESTAMP     | NotNone                                       |
-            | FK_POSITION_PAYMENT   | NotNone                                       |
-            | INSERTED_BY           | activatePaymentNoticeV2                       |
-            | UPDATED_BY            | sendPaymentOutcome                            |
-        And checks all values by $dict_fields_values_expected of the record for each columns $list_columns of the table POSITION_PAYMENT_STATUS_SNAPSHOT retrived by the query on db nodo_online with where datatable horizontal
-            | where_keys     | where_values                          |
-            | NOTICE_ID      | $activatePaymentNoticeV2.noticeNumber |
-            | PA_FISCAL_CODE | $activatePaymentNoticeV2.fiscalCode   |
-        And verify 1 record for the table POSITION_PAYMENT_STATUS_SNAPSHOT retrived by the query on db nodo_online with where datatable horizontal
-            | where_keys | where_values                          |
-            | NOTICE_ID  | $activatePaymentNoticeV2.noticeNumber |
-        # STATI_RPT
-        And generate list columns list_columns and dict fields values expected dict_fields_values_expected for query checks all values with datatable horizontal
-            | column                | value                                                                                                                         |
-            | ID                    | NotNone                                                                                                                       |
-            | ID_SESSIONE           | NotNone                                                                                                                       |
-            | ID_SESSIONE_ORIGINALE | NotNone                                                                                                                       |
-            | ID_DOMINIO            | $activatePaymentNoticeV2.fiscalCode                                                                                           |
-            | IUV                   | 12$iuv                                                                                                                        |
-            | CCP                   | $activatePaymentNoticeV2Response.paymentToken                                                                                 |
-            | STATO                 | RPT_RICEVUTA_NODO,RPT_ACCETTATA_NODO,RPT_PARCHEGGIATA_NODO_MOD3,RPT_RISOLTA_OK,RT_GENERATA_NODO,RT_INVIATA_PA,RT_ACCETTATA_PA |
-            | INSERTED_BY           | nodoInviaRPT,nodoInviaRPT,nodoInviaRPT,sendPaymentOutcome,sendPaymentOutcome,sendPaymentOutcome,paaInviaRT                    |
-            | INSERTED_TIMESTAMP    | NotNone                                                                                                                       |
-        And checks all values by $dict_fields_values_expected of the record for each columns $list_columns of the table STATI_RPT retrived by the query on db nodo_online with where datatable horizontal
-            | where_keys | where_values              |
-            | IUV        | 12$iuv                    |
-            | ORDER BY   | INSERTED_TIMESTAMP,ID ASC |
-        And verify 7 record for the table STATI_RPT retrived by the query on db nodo_online with where datatable horizontal
-            | where_keys | where_values |
-            | IUV        | 12$iuv       |
-            | ORDER BY   | ID ASC       |
-        # STATI_RPT_SNAPSHOT
-        And generate list columns list_columns and dict fields values expected dict_fields_values_expected for query checks all values with datatable horizontal
-            | column             | value                                         |
-            | ID_SESSIONE        | NotNone                                       |
-            | ID_DOMINIO         | $activatePaymentNoticeV2.fiscalCode           |
-            | IUV                | 12$iuv                                        |
-            | CCP                | $activatePaymentNoticeV2Response.paymentToken |
-            | STATO              | RT_ACCETTATA_PA                               |
-            | INSERTED_BY        | nodoInviaRPT                                  |
-            | UPDATED_BY         | paaInviaRT                                    |
-            | INSERTED_TIMESTAMP | NotNone                                       |
-            | UPDATED_TIMESTAMP  | NotNone                                       |
-            | PUSH               | None                                          |
-        And checks all values by $dict_fields_values_expected of the record for each columns $list_columns of the table STATI_RPT_SNAPSHOT retrived by the query on db nodo_online with where datatable horizontal
-            | where_keys | where_values |
-            | IUV        | 12$iuv       |
-        And verify 1 record for the table STATI_RPT_SNAPSHOT retrived by the query on db nodo_online with where datatable horizontal
-            | where_keys | where_values |
-            | IUV        | 12$iuv       |
-        # RE #####
-        # activatePaymentNoticeV2 REQ
-        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
-            | where_keys         | where_values                                  |
-            | PAYMENT_TOKEN      | $activatePaymentNoticeV2Response.paymentToken |
-            | TIPO_EVENTO        | activatePaymentNoticeV2                       |
-            | SOTTO_TIPO_EVENTO  | REQ                                           |
-            | ESITO              | RICEVUTA                                      |
-            | INSERTED_TIMESTAMP | TRUNC(SYSDATE-1)                              |
-            | ORDER BY           | DATA_ORA_EVENTO ASC                           |
-        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key activatePaymentNoticeReq
-        And from $activatePaymentNoticeReq.idPSP xml check value #pspPoste# in position 0
-        And from $activatePaymentNoticeReq.idBrokerPSP xml check value #brokerPspPoste# in position 0
-        And from $activatePaymentNoticeReq.idChannel xml check value #channelPoste# in position 0
-        And from $activatePaymentNoticeReq.password xml check value #password# in position 0
-        And from $activatePaymentNoticeReq.qrCode.fiscalCode xml check value $activatePaymentNoticeV2.fiscalCode in position 0
-        And from $activatePaymentNoticeReq.qrCode.noticeNumber xml check value $activatePaymentNoticeV2.noticeNumber in position 0
-        And from $activatePaymentNoticeReq.amount xml check value $activatePaymentNoticeV2.amount in position 0
-        # activatePaymentNoticeV2 RESP
-        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
-            | where_keys         | where_values                                  |
-            | PAYMENT_TOKEN      | $activatePaymentNoticeV2Response.paymentToken |
-            | TIPO_EVENTO        | activatePaymentNoticeV2                       |
-            | SOTTO_TIPO_EVENTO  | RESP                                          |
-            | ESITO              | INVIATA                                       |
-            | INSERTED_TIMESTAMP | TRUNC(SYSDATE-1)                              |
-            | ORDER BY           | DATA_ORA_EVENTO ASC                           |
-        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key activatePaymentNoticeResp
-        And from $activatePaymentNoticeResp.outcome xml check value OK in position 0
-        And from $activatePaymentNoticeResp.totalAmount xml check value $activatePaymentNoticeV2.amount in position 0
-        And from $activatePaymentNoticeResp.fiscalCodePA xml check value $activatePaymentNoticeV2.fiscalCode in position 0
-        And from $activatePaymentNoticeResp.paymentToken xml check value $activatePaymentNoticeV2Response.paymentToken in position 0
-        And from $activatePaymentNoticeResp.transferList.transfer.idTransfer xml check value 1 in position 0
-        And from $activatePaymentNoticeResp.transferList.transfer.transferAmount xml check value $activatePaymentNoticeV2.amount in position 0
-        And from $activatePaymentNoticeResp.transferList.transfer.fiscalCodePA xml check value $activatePaymentNoticeV2.fiscalCode in position 0
-        And from $activatePaymentNoticeResp.transferList.transfer.IBAN xml check value NotNone in position 0
-        And from $activatePaymentNoticeResp.creditorReferenceId xml check value 12$iuv in position 0
-        # paaAttivaRPT REQ
-        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
-            | where_keys         | where_values                                  |
-            | PAYMENT_TOKEN      | $activatePaymentNoticeV2Response.paymentToken |
-            | TIPO_EVENTO        | paaAttivaRPT                                  |
-            | SOTTO_TIPO_EVENTO  | REQ                                           |
-            | ESITO              | INVIATA                                       |
-            | INSERTED_TIMESTAMP | TRUNC(SYSDATE-1)                              |
-            | ORDER BY           | DATA_ORA_EVENTO ASC                           |
-        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key paaAttivaRPTReq
-        And from $paaAttivaRPTReq.identificativoIntermediarioPA xml check value $activatePaymentNoticeV2.fiscalCode in position 0
-        And from $paaAttivaRPTReq.identificativoDominio xml check value $activatePaymentNoticeV2.fiscalCode in position 0
-        And from $paaAttivaRPTReq.identificativoStazioneIntermediarioPA xml check value #id_station_old# in position 0
-        And from $paaAttivaRPTReq.identificativoUnivocoVersamento xml check value 12$iuv in position 0
-        And from $paaAttivaRPTReq.codiceContestoPagamento xml check value $activatePaymentNoticeV2Response.paymentToken in position 0
-        And from $paaAttivaRPTReq.identificativoPSP xml check value #pspFittizio# in position 0
-        And from $paaAttivaRPTReq.datiPagamentoPSP.importoSingoloVersamento xml check value $activatePaymentNoticeV2.amount in position 0
-        And from $paaAttivaRPTReq.identificativoIntermediarioPSP xml check value #brokerFittizio# in position 0
-        And from $paaAttivaRPTReq.identificativoCanalePSP xml check value #canaleFittizio# in position 0
-        # paaAttivaRPT RESP
-        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
-            | where_keys         | where_values                                  |
-            | PAYMENT_TOKEN      | $activatePaymentNoticeV2Response.paymentToken |
-            | TIPO_EVENTO        | paaAttivaRPT                                  |
-            | SOTTO_TIPO_EVENTO  | RESP                                          |
-            | ESITO              | RICEVUTA                                      |
-            | INSERTED_TIMESTAMP | TRUNC(SYSDATE-1)                              |
-            | ORDER BY           | DATA_ORA_EVENTO ASC                           |
-        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key paaAttivaRPTResp
-        And from $paaAttivaRPTResp.esito xml check value OK in position 0
-        And from $paaAttivaRPTResp.datiPagamentoPA.importoSingoloVersamento xml check value $activatePaymentNoticeV2.amount in position 0
-        And from $paaAttivaRPTResp.datiPagamentoPA.ibanAccredito xml check value NotNone in position 0
-        # sendPaymentOutcome REQ
-        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
-            | where_keys         | where_values                                  |
-            | PAYMENT_TOKEN      | $activatePaymentNoticeV2Response.paymentToken |
-            | TIPO_EVENTO        | sendPaymentOutcome                            |
-            | SOTTO_TIPO_EVENTO  | REQ                                           |
-            | ESITO              | RICEVUTA                                      |
-            | INSERTED_TIMESTAMP | TRUNC(SYSDATE-1)                              |
-            | ORDER BY           | DATA_ORA_EVENTO ASC                           |
-        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key sendPaymentOutcomeReq
-        And from $sendPaymentOutcomeReq.idPSP xml check value #pspPoste# in position 0
-        And from $sendPaymentOutcomeReq.idBrokerPSP xml check value #brokerPspPoste# in position 0
-        And from $sendPaymentOutcomeReq.idChannel xml check value #channelPoste# in position 0
-        And from $sendPaymentOutcomeReq.password xml check value #password# in position 0
-        And from $sendPaymentOutcomeReq.paymentToken xml check value $activatePaymentNoticeV2Response.paymentToken in position 0
-        And from $sendPaymentOutcomeReq.outcome xml check value OK in position 0
-        # sendPaymentOutcome RESP
-        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
-            | where_keys         | where_values                                  |
-            | PAYMENT_TOKEN      | $activatePaymentNoticeV2Response.paymentToken |
-            | TIPO_EVENTO        | sendPaymentOutcome                            |
-            | SOTTO_TIPO_EVENTO  | RESP                                          |
-            | ESITO              | INVIATA                                       |
-            | INSERTED_TIMESTAMP | TRUNC(SYSDATE-1)                              |
-            | ORDER BY           | DATA_ORA_EVENTO ASC                           |
-        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key sendPaymentOutcomeResp
-        And from $sendPaymentOutcomeResp.outcome xml check value OK in position 0
-        # nodoInviaRPT REQ
-        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
-            | where_keys                | where_values                                  |
-            | CODICE_CONTESTO_PAGAMENTO | $activatePaymentNoticeV2Response.paymentToken |
-            | TIPO_EVENTO               | nodoInviaRPT                                  |
-            | SOTTO_TIPO_EVENTO         | REQ                                           |
-            | ESITO                     | RICEVUTA                                      |
-            | INSERTED_TIMESTAMP        | TRUNC(SYSDATE-1)                              |
-            | ORDER BY                  | DATA_ORA_EVENTO ASC                           |
-        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key nodoInviaRPTReq
-        And from $nodoInviaRPTReq.identificativoIntermediarioPA xml check value $activatePaymentNoticeV2.fiscalCode in position 0
-        And from $nodoInviaRPTReq.identificativoDominio xml check value $activatePaymentNoticeV2.fiscalCode in position 0
-        And from $nodoInviaRPTReq.identificativoStazioneIntermediarioPA xml check value #id_station_old# in position 0
-        And from $nodoInviaRPTReq.identificativoUnivocoVersamento xml check value 12$iuv in position 0
-        And from $nodoInviaRPTReq.codiceContestoPagamento xml check value $activatePaymentNoticeV2Response.paymentToken in position 0
-        And from $nodoInviaRPTReq.password xml check value #password# in position 0
-        And from $nodoInviaRPTReq.identificativoPSP xml check value #pspFittizio# in position 0
-        And from $nodoInviaRPTReq.identificativoIntermediarioPSP xml check value #brokerFittizio# in position 0
-        And from $nodoInviaRPTReq.identificativoCanale xml check value #canaleFittizio# in position 0
-        And from $nodoInviaRPTReq.rpt xml check value $rptAttachment in position 0
-        # nodoInviaRPT RESP
-        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
-            | where_keys                | where_values                                  |
-            | CODICE_CONTESTO_PAGAMENTO | $activatePaymentNoticeV2Response.paymentToken |
-            | TIPO_EVENTO               | nodoInviaRPT                                  |
-            | SOTTO_TIPO_EVENTO         | RESP                                          |
-            | ESITO                     | INVIATA                                       |
-            | INSERTED_TIMESTAMP        | TRUNC(SYSDATE-1)                              |
-            | ORDER BY                  | DATA_ORA_EVENTO ASC                           |
-        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key nodoInviaRPTResp
-        And from $nodoInviaRPTResp.esito xml check value OK in position 0
-        And from $nodoInviaRPTResp.redirect xml check value 0 in position 0
-          #RESTORE
-        Given update for table CONFIGURATION_KEYS with parameter CONFIG_VALUE = 'false' on db nodo_cfg with where datatable horizontal
-          | where_keys | where_values       |
-          | CONFIG_KEY | postepay_in_poste  |
-        And update for table CONFIGURATION_KEYS with parameter CONFIG_VALUE = '' on db nodo_cfg with where datatable horizontal
-          | where_keys | where_values       |
-          | CONFIG_KEY | lista_canali_poste |
-        And waiting after triggered refresh job ALL
+#IMPLEMENTAZINE step.py MANCANTE
+#    @ALL @FLOW @FLOW_FULL @NM3 @NM3PAOLD @NM3PAOLDPAGOK @NM3PAOLDPAGOK_FULL_16 @after
+#    Scenario: NM3 flow OK, FLOW con PA Old, PSP POSTE vp2 activate e PSP POSTE vp1 spo: verificaBollettino -> paVerify activateV2 Poste -> paaAttivaRPT REQ  nodoInviaRPT  paaAttivaRPT RESP OK  spo+ Poste -> paaInviaRT+ BIZ+ (NM3-100)
+#        Given update for table STAZIONI with parameter INVIO_RT_ISTANTANEO = 'Y' on db nodo_cfg with where datatable horizontal
+#            | where_keys | where_values |
+#            | OBJ_ID     | 16635        |
+#        And update for table CONFIGURATION_KEYS with parameter CONFIG_VALUE = '$postepay_toggle_enabled' on db nodo_cfg with where datatable horizontal
+#            | where_keys | where_values       |
+#            | CONFIG_KEY | postepay_in_poste  |
+#        And update for table CONFIGURATION_KEYS with parameter CONFIG_VALUE = 'POSTE3,POSTE1' on db nodo_cfg with where datatable horizontal
+#            | where_keys | where_values       |
+#            | CONFIG_KEY | lista_canali_poste |
+#        And update for table CANALI_NODO with parameter VERSIONE_PRIMITIVE = '2' on db nodo_cfg with where datatable horizontal
+#            | where_keys | where_values |
+#            | OBJ_ID     | 14748        |
+#        And waiting after triggered refresh job ALL
+#        Given from body with datatable horizontal verificaBollettino initial XML verificaBollettino
+#            | idPSP      | idBrokerPSP      | idChannel      | password   | ccPost    | noticeNumber |
+#            | #pspPoste# | #brokerPspPoste# | #channelPoste# | #password# | #ccPoste# | 312#iuv#     |
+#        And from body with datatable vertical paaVerificaRPT_noOptional initial XML paaVerificaRPT
+#            | esito                    | OK                          |
+#            | importoSingoloVersamento | 10.00                       |
+#            | ibanAccredito            | IT45R0760103200000000001016 |
+#            | causaleVersamento        | pagamentoTest               |
+#        And EC replies to nodo-dei-pagamenti with the paaVerificaRPT
+#        When psp sends SOAP verificaBollettino to nodo-dei-pagamenti
+#        Then check outcome is OK of verificaBollettino response
+#        Given from body with datatable horizontal activatePaymentNoticeV2Body_full initial XML activatePaymentNoticeV2
+#            | idPSP      | idBrokerPSP      | idChannel      | password   | fiscalCode                  | noticeNumber | amount |
+#            | #pspPoste# | #brokerPspPoste# | #channelPoste# | #password# | #creditor_institution_code# | 312$iuv      | 10.00  |
+#        And from body with datatable horizontal paaAttivaRPT_delay_noOptional initial XML paaAttivaRPT
+#            | delay | esito | importoSingoloVersamento |
+#            | 2550  | OK    | 10.00                    |
+#        And EC replies to nodo-dei-pagamenti with the paaAttivaRPT
+#        Given RPT generation RPT_generation with datatable vertical
+#            | identificativoDominio             | #creditor_institution_code_old# |
+#            | identificativoStazioneRichiedente | #id_station_old#                |
+#            | dataOraMessaggioRichiesta         | #timedate#                      |
+#            | dataEsecuzionePagamento           | #date#                          |
+#            | importoTotaleDaVersare            | $activatePaymentNoticeV2.amount |
+#            | identificativoUnivocoVersamento   | 12$iuv                          |
+#            | codiceContestoPagamento           | paymentToken                    |
+#            | importoSingoloVersamento          | $activatePaymentNoticeV2.amount |
+#        And from body with datatable vertical nodoInviaRPTBody_full initial XML nodoInviaRPT
+#            | identificativoIntermediarioPA         | #id_broker_old#                 |
+#            | identificativoStazioneIntermediarioPA | #id_station_old#                |
+#            | identificativoDominio                 | #creditor_institution_code_old# |
+#            | identificativoUnivocoVersamento       | 12$iuv                          |
+#            | codiceContestoPagamento               | paymentToken                    |
+#            | password                              | #password#                      |
+#            | identificativoPSP                     | #pspFittizio#                   |
+#            | identificativoIntermediarioPSP        | #brokerFittizio#                |
+#            | identificativoCanale                  | #canaleFittizio#                |
+#            | rpt                                   | rptAttachment                   |
+#        Then saving activatePaymentNoticeV2 request in activatePaymentNoticeV2
+#        And saving nodoInviaRPT request in nodoInviaRPT
+#        When calling primitive evolution activatePaymentNoticeV2 and nodoInviaRPT_$rpt with POST and POST in parallel with 2000 ms delay
+#        Then check outcome is OK of activatePaymentNoticeV2 response
+#        And check esito is OK of nodoInviaRPT response
+#        Given generic update through the query param_update_generic_where_condition of the table CANALI_NODO the parameter VERSIONE_PRIMITIVE = '2', with where condition OBJ_ID = '14748' under macro update_query on db nodo_cfg
+#        And waiting after triggered refresh job ALL
+#        And from body with datatable horizontal sendPaymentOutcomeBody_full initial XML sendPaymentOutcome
+#            | idPSP      | idBrokerPSP      | idChannel      | password   | paymentToken                                  | outcome |
+#            | #pspPoste# | #brokerPspPoste# | #channelPoste# | #password# | $activatePaymentNoticeV2Response.paymentToken | OK      |
+#        When PSP sends SOAP sendPaymentOutcome to nodo-dei-pagamenti
+#        Then check outcome is OK of sendPaymentOutcome response
+#        And wait 1 seconds for expiration
+#        # RPT_ACTIVATIONS
+#        Given verify 0 record for the table RPT_ACTIVATIONS retrived by the query on db nodo_online with where datatable horizontal
+#            | where_keys    | where_values                                  |
+#            | PAYMENT_TOKEN | $activatePaymentNoticeV2Response.paymentToken |
+#            | ORDER BY      | INSERTED_TIMESTAMP ASC                        |
+#        # POSITION_PAYMENT
+#        And generate list columns list_columns and dict fields values expected dict_fields_values_expected for query checks all values with datatable horizontal
+#            | column                     | value                                         |
+#            | ID                         | NotNone                                       |
+#            | PA_FISCAL_CODE             | $activatePaymentNoticeV2.fiscalCode           |
+#            | CREDITOR_REFERENCE_ID      | 12$iuv                                        |
+#            | PAYMENT_TOKEN              | $activatePaymentNoticeV2Response.paymentToken |
+#            | BROKER_PA_ID               | $activatePaymentNoticeV2.fiscalCode           |
+#            | STATION_ID                 | #id_station_old#                              |
+#            | STATION_VERSION            | 1                                             |
+#            | PSP_ID                     | #pspPoste#                                    |
+#            | BROKER_PSP_ID              | #brokerPspPoste#                              |
+#            | CHANNEL_ID                 | #channelPoste#                                |
+#            | IDEMPOTENCY_KEY            | NotNone                                       |
+#            | AMOUNT                     | $activatePaymentNoticeV2.amount               |
+#            | FEE                        | 2.00                                          |
+#            | OUTCOME                    | NotNone                                       |
+#            | PAYMENT_METHOD             | creditCard                                    |
+#            | PAYMENT_CHANNEL            | app                                           |
+#            | TRANSFER_DATE              | 2021-12-11                                    |
+#            | PAYER_ID                   | NotNone                                       |
+#            | APPLICATION_DATE           | NotNone                                       |
+#            | INSERTED_TIMESTAMP         | NotNone                                       |
+#            | UPDATED_TIMESTAMP          | NotNone                                       |
+#            | FK_PAYMENT_PLAN            | NotNone                                       |
+#            | RPT_ID                     | NotNone                                       |
+#            | PAYMENT_TYPE               | MOD3                                          |
+#            | CARRELLO_ID                | None                                          |
+#            | ORIGINAL_PAYMENT_TOKEN     | None                                          |
+#            | FLAG_IO                    | N                                             |
+#            | RICEVUTA_PM                | None                                          |
+#            | FLAG_ACTIVATE_RESP_MISSING | None                                          |
+#            | FLAG_PAYPAL                | None                                          |
+#            | INSERTED_BY                | activatePaymentNoticeV2                       |
+#            | UPDATED_BY                 | sendPaymentOutcome                            |
+#            | TRANSACTION_ID             | None                                          |
+#            | CLOSE_VERSION              | None                                          |
+#            | FEE_PA                     | None                                          |
+#            | BUNDLE_ID                  | None                                          |
+#            | BUNDLE_PA_ID               | None                                          |
+#            | PM_INFO                    | None                                          |
+#            | MBD                        | N                                             |
+#            | FEE_SPO                    | 2                                             |
+#            | PAYMENT_NOTE               | responseFull                                  |
+#            | FLAG_STANDIN               | N                                             |
+#        And checks all values by $dict_fields_values_expected of the record for each columns $list_columns of the table POSITION_PAYMENT retrived by the query on db nodo_online with where datatable horizontal
+#            | where_keys     | where_values                          |
+#            | NOTICE_ID      | $activatePaymentNoticeV2.noticeNumber |
+#            | PA_FISCAL_CODE | $activatePaymentNoticeV2.fiscalCode   |
+#        # POSITION_PAYMENT_STATUS
+#        And generate list columns list_columns and dict fields values expected dict_fields_values_expected for query checks all values with datatable horizontal
+#            | column                | value                                                                            |
+#            | ID                    | NotNone                                                                          |
+#            | PA_FISCAL_CODE        | $activatePaymentNoticeV2.fiscalCode                                              |
+#            | NOTICE_ID             | $activatePaymentNoticeV2.noticeNumber                                            |
+#            | STATUS                | PAYING_RPT,PAID,NOTICE_GENERATED,NOTICE_STORED                                   |
+#            | INSERTED_TIMESTAMP    | NotNone                                                                          |
+#            | CREDITOR_REFERENCE_ID | 12$iuv                                                                           |
+#            | PAYMENT_TOKEN         | $activatePaymentNoticeV2Response.paymentToken                                    |
+#            | INSERTED_BY           | activatePaymentNoticeV2,sendPaymentOutcome,sendPaymentOutcome,sendPaymentOutcome |
+#        And checks all values by $dict_fields_values_expected of the record for each columns $list_columns of the table POSITION_PAYMENT_STATUS retrived by the query on db nodo_online with where datatable horizontal
+#            | where_keys     | where_values                          |
+#            | NOTICE_ID      | $activatePaymentNoticeV2.noticeNumber |
+#            | PA_FISCAL_CODE | $activatePaymentNoticeV2.fiscalCode   |
+#            | ORDER BY       | INSERTED_TIMESTAMP,ID ASC             |
+#        And verify 4 record for the table POSITION_PAYMENT_STATUS retrived by the query on db nodo_online with where datatable horizontal
+#            | where_keys     | where_values                          |
+#            | NOTICE_ID      | $activatePaymentNoticeV2.noticeNumber |
+#            | PA_FISCAL_CODE | $activatePaymentNoticeV2.fiscalCode   |
+#        # POSITION_PAYMENT_STATUS_SNAPSHOT
+#        And generate list columns list_columns and dict fields values expected dict_fields_values_expected for query checks all values with datatable horizontal
+#            | column                | value                                         |
+#            | ID                    | NotNone                                       |
+#            | PA_FISCAL_CODE        | $activatePaymentNoticeV2.fiscalCode           |
+#            | NOTICE_ID             | $activatePaymentNoticeV2.noticeNumber         |
+#            | CREDITOR_REFERENCE_ID | 12$iuv                                        |
+#            | PAYMENT_TOKEN         | $activatePaymentNoticeV2Response.paymentToken |
+#            | STATUS                | NOTICE_STORED                                 |
+#            | INSERTED_TIMESTAMP    | NotNone                                       |
+#            | UPDATED_TIMESTAMP     | NotNone                                       |
+#            | FK_POSITION_PAYMENT   | NotNone                                       |
+#            | INSERTED_BY           | activatePaymentNoticeV2                       |
+#            | UPDATED_BY            | sendPaymentOutcome                            |
+#        And checks all values by $dict_fields_values_expected of the record for each columns $list_columns of the table POSITION_PAYMENT_STATUS_SNAPSHOT retrived by the query on db nodo_online with where datatable horizontal
+#            | where_keys     | where_values                          |
+#            | NOTICE_ID      | $activatePaymentNoticeV2.noticeNumber |
+#            | PA_FISCAL_CODE | $activatePaymentNoticeV2.fiscalCode   |
+#        And verify 1 record for the table POSITION_PAYMENT_STATUS_SNAPSHOT retrived by the query on db nodo_online with where datatable horizontal
+#            | where_keys | where_values                          |
+#            | NOTICE_ID  | $activatePaymentNoticeV2.noticeNumber |
+#        # STATI_RPT
+#        And generate list columns list_columns and dict fields values expected dict_fields_values_expected for query checks all values with datatable horizontal
+#            | column                | value                                                                                                                         |
+#            | ID                    | NotNone                                                                                                                       |
+#            | ID_SESSIONE           | NotNone                                                                                                                       |
+#            | ID_SESSIONE_ORIGINALE | NotNone                                                                                                                       |
+#            | ID_DOMINIO            | $activatePaymentNoticeV2.fiscalCode                                                                                           |
+#            | IUV                   | 12$iuv                                                                                                                        |
+#            | CCP                   | $activatePaymentNoticeV2Response.paymentToken                                                                                 |
+#            | STATO                 | RPT_RICEVUTA_NODO,RPT_ACCETTATA_NODO,RPT_PARCHEGGIATA_NODO_MOD3,RPT_RISOLTA_OK,RT_GENERATA_NODO,RT_INVIATA_PA,RT_ACCETTATA_PA |
+#            | INSERTED_BY           | nodoInviaRPT,nodoInviaRPT,nodoInviaRPT,sendPaymentOutcome,sendPaymentOutcome,sendPaymentOutcome,paaInviaRT                    |
+#            | INSERTED_TIMESTAMP    | NotNone                                                                                                                       |
+#        And checks all values by $dict_fields_values_expected of the record for each columns $list_columns of the table STATI_RPT retrived by the query on db nodo_online with where datatable horizontal
+#            | where_keys | where_values              |
+#            | IUV        | 12$iuv                    |
+#            | ORDER BY   | INSERTED_TIMESTAMP,ID ASC |
+#        And verify 7 record for the table STATI_RPT retrived by the query on db nodo_online with where datatable horizontal
+#            | where_keys | where_values |
+#            | IUV        | 12$iuv       |
+#            | ORDER BY   | ID ASC       |
+#        # STATI_RPT_SNAPSHOT
+#        And generate list columns list_columns and dict fields values expected dict_fields_values_expected for query checks all values with datatable horizontal
+#            | column             | value                                         |
+#            | ID_SESSIONE        | NotNone                                       |
+#            | ID_DOMINIO         | $activatePaymentNoticeV2.fiscalCode           |
+#            | IUV                | 12$iuv                                        |
+#            | CCP                | $activatePaymentNoticeV2Response.paymentToken |
+#            | STATO              | RT_ACCETTATA_PA                               |
+#            | INSERTED_BY        | nodoInviaRPT                                  |
+#            | UPDATED_BY         | paaInviaRT                                    |
+#            | INSERTED_TIMESTAMP | NotNone                                       |
+#            | UPDATED_TIMESTAMP  | NotNone                                       |
+#            | PUSH               | None                                          |
+#        And checks all values by $dict_fields_values_expected of the record for each columns $list_columns of the table STATI_RPT_SNAPSHOT retrived by the query on db nodo_online with where datatable horizontal
+#            | where_keys | where_values |
+#            | IUV        | 12$iuv       |
+#        And verify 1 record for the table STATI_RPT_SNAPSHOT retrived by the query on db nodo_online with where datatable horizontal
+#            | where_keys | where_values |
+#            | IUV        | 12$iuv       |
+#        # RE #####
+#        # activatePaymentNoticeV2 REQ
+#        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
+#            | where_keys         | where_values                                  |
+#            | PAYMENT_TOKEN      | $activatePaymentNoticeV2Response.paymentToken |
+#            | TIPO_EVENTO        | activatePaymentNoticeV2                       |
+#            | SOTTO_TIPO_EVENTO  | REQ                                           |
+#            | ESITO              | RICEVUTA                                      |
+#            | INSERTED_TIMESTAMP | TRUNC(SYSDATE-1)                              |
+#            | ORDER BY           | DATA_ORA_EVENTO ASC                           |
+#        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key activatePaymentNoticeReq
+#        And from $activatePaymentNoticeReq.idPSP xml check value #pspPoste# in position 0
+#        And from $activatePaymentNoticeReq.idBrokerPSP xml check value #brokerPspPoste# in position 0
+#        And from $activatePaymentNoticeReq.idChannel xml check value #channelPoste# in position 0
+#        And from $activatePaymentNoticeReq.password xml check value #password# in position 0
+#        And from $activatePaymentNoticeReq.qrCode.fiscalCode xml check value $activatePaymentNoticeV2.fiscalCode in position 0
+#        And from $activatePaymentNoticeReq.qrCode.noticeNumber xml check value $activatePaymentNoticeV2.noticeNumber in position 0
+#        And from $activatePaymentNoticeReq.amount xml check value $activatePaymentNoticeV2.amount in position 0
+#        # activatePaymentNoticeV2 RESP
+#        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
+#            | where_keys         | where_values                                  |
+#            | PAYMENT_TOKEN      | $activatePaymentNoticeV2Response.paymentToken |
+#            | TIPO_EVENTO        | activatePaymentNoticeV2                       |
+#            | SOTTO_TIPO_EVENTO  | RESP                                          |
+#            | ESITO              | INVIATA                                       |
+#            | INSERTED_TIMESTAMP | TRUNC(SYSDATE-1)                              |
+#            | ORDER BY           | DATA_ORA_EVENTO ASC                           |
+#        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key activatePaymentNoticeResp
+#        And from $activatePaymentNoticeResp.outcome xml check value OK in position 0
+#        And from $activatePaymentNoticeResp.totalAmount xml check value $activatePaymentNoticeV2.amount in position 0
+#        And from $activatePaymentNoticeResp.fiscalCodePA xml check value $activatePaymentNoticeV2.fiscalCode in position 0
+#        And from $activatePaymentNoticeResp.paymentToken xml check value $activatePaymentNoticeV2Response.paymentToken in position 0
+#        And from $activatePaymentNoticeResp.transferList.transfer.idTransfer xml check value 1 in position 0
+#        And from $activatePaymentNoticeResp.transferList.transfer.transferAmount xml check value $activatePaymentNoticeV2.amount in position 0
+#        And from $activatePaymentNoticeResp.transferList.transfer.fiscalCodePA xml check value $activatePaymentNoticeV2.fiscalCode in position 0
+#        And from $activatePaymentNoticeResp.transferList.transfer.IBAN xml check value NotNone in position 0
+#        And from $activatePaymentNoticeResp.creditorReferenceId xml check value 12$iuv in position 0
+#        # paaAttivaRPT REQ
+#        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
+#            | where_keys         | where_values                                  |
+#            | PAYMENT_TOKEN      | $activatePaymentNoticeV2Response.paymentToken |
+#            | TIPO_EVENTO        | paaAttivaRPT                                  |
+#            | SOTTO_TIPO_EVENTO  | REQ                                           |
+#            | ESITO              | INVIATA                                       |
+#            | INSERTED_TIMESTAMP | TRUNC(SYSDATE-1)                              |
+#            | ORDER BY           | DATA_ORA_EVENTO ASC                           |
+#        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key paaAttivaRPTReq
+#        And from $paaAttivaRPTReq.identificativoIntermediarioPA xml check value $activatePaymentNoticeV2.fiscalCode in position 0
+#        And from $paaAttivaRPTReq.identificativoDominio xml check value $activatePaymentNoticeV2.fiscalCode in position 0
+#        And from $paaAttivaRPTReq.identificativoStazioneIntermediarioPA xml check value #id_station_old# in position 0
+#        And from $paaAttivaRPTReq.identificativoUnivocoVersamento xml check value 12$iuv in position 0
+#        And from $paaAttivaRPTReq.codiceContestoPagamento xml check value $activatePaymentNoticeV2Response.paymentToken in position 0
+#        And from $paaAttivaRPTReq.identificativoPSP xml check value #pspFittizio# in position 0
+#        And from $paaAttivaRPTReq.datiPagamentoPSP.importoSingoloVersamento xml check value $activatePaymentNoticeV2.amount in position 0
+#        And from $paaAttivaRPTReq.identificativoIntermediarioPSP xml check value #brokerFittizio# in position 0
+#        And from $paaAttivaRPTReq.identificativoCanalePSP xml check value #canaleFittizio# in position 0
+#        # paaAttivaRPT RESP
+#        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
+#            | where_keys         | where_values                                  |
+#            | PAYMENT_TOKEN      | $activatePaymentNoticeV2Response.paymentToken |
+#            | TIPO_EVENTO        | paaAttivaRPT                                  |
+#            | SOTTO_TIPO_EVENTO  | RESP                                          |
+#            | ESITO              | RICEVUTA                                      |
+#            | INSERTED_TIMESTAMP | TRUNC(SYSDATE-1)                              |
+#            | ORDER BY           | DATA_ORA_EVENTO ASC                           |
+#        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key paaAttivaRPTResp
+#        And from $paaAttivaRPTResp.esito xml check value OK in position 0
+#        And from $paaAttivaRPTResp.datiPagamentoPA.importoSingoloVersamento xml check value $activatePaymentNoticeV2.amount in position 0
+#        And from $paaAttivaRPTResp.datiPagamentoPA.ibanAccredito xml check value NotNone in position 0
+#        # sendPaymentOutcome REQ
+#        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
+#            | where_keys         | where_values                                  |
+#            | PAYMENT_TOKEN      | $activatePaymentNoticeV2Response.paymentToken |
+#            | TIPO_EVENTO        | sendPaymentOutcome                            |
+#            | SOTTO_TIPO_EVENTO  | REQ                                           |
+#            | ESITO              | RICEVUTA                                      |
+#            | INSERTED_TIMESTAMP | TRUNC(SYSDATE-1)                              |
+#            | ORDER BY           | DATA_ORA_EVENTO ASC                           |
+#        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key sendPaymentOutcomeReq
+#        And from $sendPaymentOutcomeReq.idPSP xml check value #pspPoste# in position 0
+#        And from $sendPaymentOutcomeReq.idBrokerPSP xml check value #brokerPspPoste# in position 0
+#        And from $sendPaymentOutcomeReq.idChannel xml check value #channelPoste# in position 0
+#        And from $sendPaymentOutcomeReq.password xml check value #password# in position 0
+#        And from $sendPaymentOutcomeReq.paymentToken xml check value $activatePaymentNoticeV2Response.paymentToken in position 0
+#        And from $sendPaymentOutcomeReq.outcome xml check value OK in position 0
+#        # sendPaymentOutcome RESP
+#        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
+#            | where_keys         | where_values                                  |
+#            | PAYMENT_TOKEN      | $activatePaymentNoticeV2Response.paymentToken |
+#            | TIPO_EVENTO        | sendPaymentOutcome                            |
+#            | SOTTO_TIPO_EVENTO  | RESP                                          |
+#            | ESITO              | INVIATA                                       |
+#            | INSERTED_TIMESTAMP | TRUNC(SYSDATE-1)                              |
+#            | ORDER BY           | DATA_ORA_EVENTO ASC                           |
+#        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key sendPaymentOutcomeResp
+#        And from $sendPaymentOutcomeResp.outcome xml check value OK in position 0
+#        # nodoInviaRPT REQ
+#        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
+#            | where_keys                | where_values                                  |
+#            | CODICE_CONTESTO_PAGAMENTO | $activatePaymentNoticeV2Response.paymentToken |
+#            | TIPO_EVENTO               | nodoInviaRPT                                  |
+#            | SOTTO_TIPO_EVENTO         | REQ                                           |
+#            | ESITO                     | RICEVUTA                                      |
+#            | INSERTED_TIMESTAMP        | TRUNC(SYSDATE-1)                              |
+#            | ORDER BY                  | DATA_ORA_EVENTO ASC                           |
+#        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key nodoInviaRPTReq
+#        And from $nodoInviaRPTReq.identificativoIntermediarioPA xml check value $activatePaymentNoticeV2.fiscalCode in position 0
+#        And from $nodoInviaRPTReq.identificativoDominio xml check value $activatePaymentNoticeV2.fiscalCode in position 0
+#        And from $nodoInviaRPTReq.identificativoStazioneIntermediarioPA xml check value #id_station_old# in position 0
+#        And from $nodoInviaRPTReq.identificativoUnivocoVersamento xml check value 12$iuv in position 0
+#        And from $nodoInviaRPTReq.codiceContestoPagamento xml check value $activatePaymentNoticeV2Response.paymentToken in position 0
+#        And from $nodoInviaRPTReq.password xml check value #password# in position 0
+#        And from $nodoInviaRPTReq.identificativoPSP xml check value #pspFittizio# in position 0
+#        And from $nodoInviaRPTReq.identificativoIntermediarioPSP xml check value #brokerFittizio# in position 0
+#        And from $nodoInviaRPTReq.identificativoCanale xml check value #canaleFittizio# in position 0
+#        And from $nodoInviaRPTReq.rpt xml check value $rptAttachment in position 0
+#        # nodoInviaRPT RESP
+#        And execution query to get value result_query on the table RE, with the columns PAYLOAD with db name re with where datatable horizontal
+#            | where_keys                | where_values                                  |
+#            | CODICE_CONTESTO_PAGAMENTO | $activatePaymentNoticeV2Response.paymentToken |
+#            | TIPO_EVENTO               | nodoInviaRPT                                  |
+#            | SOTTO_TIPO_EVENTO         | RESP                                          |
+#            | ESITO                     | INVIATA                                       |
+#            | INSERTED_TIMESTAMP        | TRUNC(SYSDATE-1)                              |
+#            | ORDER BY                  | DATA_ORA_EVENTO ASC                           |
+#        And through the query result_query retrieve xml PAYLOAD at position 0 and save it under the key nodoInviaRPTResp
+#        And from $nodoInviaRPTResp.esito xml check value OK in position 0
+#        And from $nodoInviaRPTResp.redirect xml check value 0 in position 0
+#          #RESTORE
+#        Given update for table CONFIGURATION_KEYS with parameter CONFIG_VALUE = 'false' on db nodo_cfg with where datatable horizontal
+#          | where_keys | where_values       |
+#          | CONFIG_KEY | postepay_in_poste  |
+#        And update for table CONFIGURATION_KEYS with parameter CONFIG_VALUE = '' on db nodo_cfg with where datatable horizontal
+#          | where_keys | where_values       |
+#          | CONFIG_KEY | lista_canali_poste |
+#        And waiting after triggered refresh job ALL
 
     @ALL @FLOW @FLOW_FULL @NM3 @NM3PAOLD @NM3PAOLDPAGOK @NM3PAOLDPAGOK_FULL_17
     Scenario: NM3 flow OK, FLOW con PA Old e PSP vp1: activate -> paaAttivaRPT  spo+ REQ -> lock nodoInviaRPT REQ -> aspetta lock spo+ RESP nodoInviaRPT RESP -> paaInviaRT+ BIZ+ (NM3-105)
