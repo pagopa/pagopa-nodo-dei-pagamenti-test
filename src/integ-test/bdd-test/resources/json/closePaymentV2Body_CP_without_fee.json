@@ -18,7 +18,6 @@
         "rrn": "$rrn",
         "outcomePaymentGateway": "$outPaymentGateway",
         "totalAmount": "$totalAmount1",
-        "fee": "",
         "timestampOperation": "$timestampOperation1",
         "authorizationCode": "$authorizationCode",
         "paymentGateway": "$paymentGateway"
